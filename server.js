@@ -131,11 +131,12 @@ app.get('/', (req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
     console.log('═'.repeat(50));
-    console.log('  🚀 LOTTIE SCRAPER SERVER');
+    console.log('  🚀 LOTTIE SCRAPER SERVER');
     console.log('═'.repeat(50));
-    console.log(`  Server running at: http://localhost:${PORT}`);
-    console.log(`  API endpoint: http://localhost:${PORT}/api/scrape`);
+    // Dòng log cũng nên được cập nhật để phản ánh cấu hình mới
+    console.log(`  Server running at: http://0.0.0.0:${PORT}`);
+    console.log(`  API endpoint: http://0.0.0.0:${PORT}/api/scrape`);
     console.log('═'.repeat(50));
 });
