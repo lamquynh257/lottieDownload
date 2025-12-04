@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lottie Scraper - Download Animations từ LottieFiles</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="12" fill="url(#gradient)" />
+                    <path d="M20 10L28 15V25L20 30L12 25V15L20 10Z" stroke="white" stroke-width="2" />
+                    <path d="M20 20L28 15M20 20L12 15M20 20V30" stroke="white" stroke-width="2" />
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#667eea" />
+                            <stop offset="100%" stop-color="#764ba2" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Lottie Scraper</h1>
+            </div>
+            <p class="subtitle">Download animations từ LottieFiles bằng Puppeteer</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Scrape Form -->
+            <div class="card scrape-card">
+                <div class="card-header">
+                    <h2>🎯 Scrape Animation</h2>
+                    <p>Nhập URL từ LottieFiles để tự động download và extract JSON</p>
+                </div>
+                <form id="scrapeForm" class="scrape-form">
+                    <div class="input-group">
+                        <input type="text" id="urlInput" placeholder="https://lottiefiles.com/free-animation/..."
+                            class="url-input" required>
+                        <button type="submit" class="btn btn-primary" id="scrapeBtn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 4V16M10 16L6 12M10 16L14 12" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                            Scrape
+                        </button>
+                    </div>
+                    <div class="examples">
+                        <p class="examples-title">Ví dụ:</p>
+                        <code class="example-url"
+                            data-url="https://lottiefiles.com/free-animation/loading-animation-blue-VNMY2Tu4UQ">
+                            https://lottiefiles.com/free-animation/loading-animation-blue-VNMY2Tu4UQ
+                        </code>
+                    </div>
+                </form>
+
+                <!-- Progress Section -->
+                <div id="progressSection" class="progress-section hidden">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <p id="progressText" class="progress-text">Đang xử lý...</p>
+                </div>
+
+                <!-- Result Section -->
+                <div id="resultSection" class="result-section hidden">
+                    <div class="result-success">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="20" stroke="#10b981" stroke-width="2" />
+                            <path d="M14 24L20 30L34 16" stroke="#10b981" stroke-width="2" />
+                        </svg>
+                        <h3>Thành công!</h3>
+                        <p id="resultMessage"></p>
+
+                        <!-- Animation Preview -->
+                        <div class="animation-preview">
+                            <h4>Preview Animation</h4>
+                            <div class="preview-container">
+                                <lottie-player id="lottiePlayer" background="transparent" speed="1"
+                                    style="width: 100%; height: 300px;" loop autoplay>
+                                </lottie-player>
+                            </div>
+                        </div>
+
+                        <div class="result-actions">
+                            <a id="downloadBtn" href="#" download class="btn btn-primary">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M10 3V13M10 13L6 9M10 13L14 9" stroke="currentColor" stroke-width="2" />
+                                    <path d="M3 17H17" stroke="currentColor" stroke-width="2" />
+                                </svg>
+                                Download JSON
+                            </a>
+                            <button id="newScrapeBtn" class="btn btn-outline">Scrape mới</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animations List -->
+            <div class="card animations-card">
+                <div class="card-header">
+                    <h2>📁 Animations Đã Scrape</h2>
+                    <button id="refreshBtn" class="btn btn-ghost">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M14 8A6 6 0 1 1 8 2" stroke="currentColor" stroke-width="2" />
+                            <path d="M8 2L11 5L8 8" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                        Refresh
+                    </button>
+                </div>
+                <div id="animationsList" class="animations-list">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Puppeteer & Express • <a href="https://lottiefiles.com" target="_blank">LottieFiles</a></p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

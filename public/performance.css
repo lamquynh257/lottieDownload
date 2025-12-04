@@ -1,0 +1,72 @@
+/* Performance Optimizations */
+
+/* GPU Acceleration for animations */
+.gradient-orb {
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+/* Reduce animation complexity */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(20px, -20px, 0) scale(1.02);
+    }
+}
+
+/* Optimize buttons */
+.btn {
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.btn:hover {
+    transform: translateY(-2px) translateZ(0);
+}
+
+/* Optimize progress bar */
+.progress-fill {
+    will-change: width;
+}
+
+/* Optimize animations list */
+.animation-item {
+    will-change: transform, background;
+    transform: translateZ(0);
+}
+
+.animation-item:hover {
+    transform: translateY(-2px) translateZ(0);
+}
+
+/* Reduce blur for better performance */
+.background-animation {
+    will-change: transform;
+}
+
+.gradient-orb {
+    filter: blur(50px) !important;
+    /* Reduce from 80px */
+    opacity: 0.2 !important;
+    /* Reduce from 0.3 */
+}
+
+/* Optimize card transitions */
+.card {
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Disable animations on low-end devices */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

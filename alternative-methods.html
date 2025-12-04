@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lottie JSON Extractor - Phương Pháp Thay Thế</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .method {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .method h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .step {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        .step strong {
+            color: #333;
+        }
+
+        code {
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+
+        .url-box {
+            background: #fff;
+            border: 2px solid #667eea;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+            color: #667eea;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .success {
+            background: #d1e7dd;
+            border-left: 4px solid #198754;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎯 Cách Lấy File JSON Từ LottieFiles</h1>
+        <p class="subtitle">Vì lottie.host chặn CORS, đây là các phương pháp thay thế hiệu quả</p>
+
+        <div class="warning">
+            <strong>⚠️ Vấn Đề:</strong> Lottie.host chặn truy cập trực tiếp và CORS, nên không thể fetch qua JavaScript.
+        </div>
+
+        <div class="method">
+            <h2>✅ Phương Pháp 1: Sử Dụng Browser DevTools (Khuyến nghị)</h2>
+
+            <div class="step">
+                <strong>Bước 1:</strong> Mở trang LottieFiles animation của bạn:
+                <div class="url-box">
+                    https://lottiefiles.com/free-animation/loading-animation-blue-VNMY2Tu4UQ
+                </div>
+            </div>
+
+            <div class="step">
+                <strong>Bước 2:</strong> Nhấn <code>F12</code> để mở DevTools
+            </div>
+
+            <div class="step">
+                <strong>Bước 3:</strong> Chuyển sang tab <code>Network</code>
+            </div>
+
+            <div class="step">
+                <strong>Bước 4:</strong> Reload trang (<code>Ctrl+R</code>)
+            </div>
+
+            <div class="step">
+                <strong>Bước 5:</strong> Tìm file <code>.json</code> trong danh sách requests
+            </div>
+
+            <div class="step">
+                <strong>Bước 6:</strong> Click chuột phải → <code>Copy</code> → <code>Copy response</code>
+            </div>
+
+            <div class="step">
+                <strong>Bước 7:</strong> Paste vào file mới và save as <code>animation.json</code>
+            </div>
+        </div>
+
+        <div class="method">
+            <h2>✅ Phương Pháp 2: Sử Dụng LottieFiles Embed</h2>
+
+            <div class="step">
+                <strong>Bước 1:</strong> Trên trang animation, tìm nút <code>Embed</code>
+            </div>
+
+            <div class="step">
+                <strong>Bước 2:</strong> Copy đoạn code embed
+            </div>
+
+            <div class="step">
+                <strong>Bước 3:</strong> Trong code embed, tìm URL dạng:
+                <div class="url-box">
+                    https://lottie.host/VNMY2Tu4UQ.json
+                </div>
+            </div>
+
+            <div class="step">
+                <strong>Bước 4:</strong> Sử dụng công cụ như <strong>Postman</strong> hoặc <strong>curl</strong> để
+                download:
+                <div class="url-box">
+                    curl -o animation.json https://lottie.host/VNMY2Tu4UQ.json
+                </div>
+            </div>
+        </div>
+
+        <div class="method">
+            <h2>✅ Phương Pháp 3: Download Trực Tiếp Từ LottieFiles</h2>
+
+            <div class="step">
+                <strong>Bước 1:</strong> Trên trang animation, tìm nút <code>Download</code>
+            </div>
+
+            <div class="step">
+                <strong>Bước 2:</strong> Chọn format <code>Lottie JSON</code>
+            </div>
+
+            <div class="step">
+                <strong>Bước 3:</strong> File sẽ được download trực tiếp
+            </div>
+
+            <div class="success">
+                <strong>💡 Lưu ý:</strong> Một số animation miễn phí cho phép download trực tiếp mà không cần đăng nhập!
+            </div>
+        </div>
+
+        <div class="method">
+            <h2>✅ Phương Pháp 4: Sử Dụng Extension</h2>
+
+            <div class="step">
+                <strong>Bước 1:</strong> Cài extension <strong>JSON Viewer</strong> cho Chrome/Edge
+            </div>
+
+            <div class="step">
+                <strong>Bước 2:</strong> Mở DevTools → Network → tìm file JSON
+            </div>
+
+            <div class="step">
+                <strong>Bước 3:</strong> Click vào file JSON → Preview → Copy toàn bộ
+            </div>
+        </div>
+
+        <div class="warning">
+            <strong>📌 Tại Sao Công Cụ Web Không Hoạt Động?</strong><br><br>
+            Lottie.host đã cấu hình CORS để chặn fetch từ JavaScript. Ngay cả khi chạy từ Live Server,
+            browser vẫn không cho phép fetch do <code>Access-Control-Allow-Origin</code> header bị thiếu.
+            <br><br>
+            Các phương pháp trên bypass được vấn đề này bằng cách:
+            <ul style="margin-top: 10px; margin-left: 20px;">
+                <li>Sử dụng browser để load trang chính thức (không bị CORS)</li>
+                <li>Sử dụng DevTools để intercept response</li>
+                <li>Sử dụng command-line tools (không bị CORS)</li>
+            </ul>
+        </div>
+
+        <div class="success">
+            <strong>✅ Khuyến Nghị:</strong> Sử dụng <strong>Phương Pháp 1</strong> (DevTools) - nhanh nhất và không cần
+            cài thêm gì!
+        </div>
+    </div>
+</body>
+
+</html>
